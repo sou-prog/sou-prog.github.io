@@ -1,4 +1,4 @@
-looking for a PFE internship.<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -10,6 +10,7 @@ looking for a PFE internship.<!DOCTYPE html>
         body { 
             font-family: 'Inter', sans-serif; 
             scroll-behavior: smooth;
+            overflow-x: hidden;
         }
         .heading-font {
             font-family: 'Space Grotesk', sans-serif;
@@ -21,25 +22,66 @@ looking for a PFE internship.<!DOCTYPE html>
             background-clip: text;
         }
         .card-hover {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .card-hover:hover {
-            transform: translateY(-8px);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
         }
         .glass-effect {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
         }
         @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(2deg); }
         }
         .float-animation {
-            animation: float 6s ease-in-out infinite;
+            animation: float 7s ease-in-out infinite;
         }
         .skill-bar {
-            transition: width 1.5s ease-in-out;
+            transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            border-radius: 9999px;
+        }
+
+        /* === ANIMATIONS PROFESSIONNELLES === */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+
+        /* Bouton langue animé */
+        .lang-container {
+            position: fixed;
+            top: 6rem;
+            right: 1.5rem;
+            z-index: 60;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            transform: translateY(-20px);
+            opacity: 0;
+            animation: slideDown 0.6s ease-out 0.3s forwards;
+        }
+        @keyframes slideDown {
+            to { transform: translateY(0); opacity: 1; }
         }
         .lang-btn {
             padding: 0.5rem 1rem;
@@ -51,28 +93,56 @@ looking for a PFE internship.<!DOCTYPE html>
         .lang-btn.active {
             background: linear-gradient(to right, #667eea, #764ba2);
             color: white;
-            border-color: transparent;
         }
         .lang-btn:not(.active) {
             background: white;
             color: #667eea;
             border-color: #e5e7eb;
         }
-        /* Bouton langue : sous la navbar, sans chevauchement */
-        .lang-container {
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
             position: fixed;
-            top: 6rem;           /* Sous la navbar (hauteur ~4.5rem + marge) */
-            right: 1.5rem;
-            z-index: 60;         /* Au-dessus de la navbar (z-50) */
-            background: white;
-            padding: 0.5rem 1rem;
-            border-radius: 1.5rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            z-index: 70;
+            transition: width 0.2s ease;
         }
-        /* Responsive : mobile */
+
+        /* Parallax Hero Background */
+        .parallax-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 70%, rgba(102, 126, 234, 0.15), transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(118, 75, 162, 0.15), transparent 50%);
+            transform: translateZ(-1px) scale(1.5);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* Boutons avec micro-interactions */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        /* Responsive */
         @media (max-width: 640px) {
             .lang-container {
                 top: 5.5rem;
@@ -82,25 +152,28 @@ looking for a PFE internship.<!DOCTYPE html>
         }
     </style>
 </head>
-<body class="bg-gradient-to-br from-slate-50 via-white to-blue-50">
+<body class="bg-gradient-to-br from-slate-50 via-white to-blue-50 relative">
 
-    <!-- Bouton langue : zone vide, sous la navbar -->
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Bouton langue animé -->
     <div class="lang-container">
         <button id="lang-en" class="lang-btn active" onclick="setLanguage('en')">EN</button>
         <button id="lang-fr" class="lang-btn" onclick="setLanguage('fr')">FR</button>
     </div>
 
     <!-- Navigation -->
-    <header class="fixed top-0 w-full glass-effect shadow-sm z-50">
+    <header class="fixed top-0 w-full glass-effect shadow-sm z-50 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex justify-between items-center">
                 <a href="#" class="text-2xl font-bold heading-font gradient-text">SK</a>
                 <nav class="hidden md:flex space-x-8">
-                    <a href="#about" class="text-gray-700 hover:text-purple-600 transition-colors font-medium" data-en="About" data-fr="À propos">About</a>
-                    <a href="#education" class="text-gray-700 hover:text-purple-600 transition-colors font-medium" data-en="Education" data-fr="Formation">Education</a>
-                    <a href="#experience" class="text-gray-700 hover:text-purple-600 transition-colors font-medium" data-en="Experience" data-fr="Expérience">Experience</a>
-                    <a href="#skills" class="text-gray-700 hover:text-purple-600 transition-colors font-medium" data-en="Skills" data-fr="Compétences">Skills</a>
-                    <a href="#contact" class="text-gray-700 hover:text-purple-600 transition-colors font-medium" data-en="Contact" data-fr="Contact">Contact</a>
+                    <a href="#about" class="text-gray-700 hover:text-purple-600 transition-colors font-medium animate-on-scroll" data-en="About" data-fr="À propos">About</a>
+                    <a href="#education" class="text-gray-700 hover:text-purple-600 transition-colors font-medium animate-on-scroll stagger-1" data-en="Education" data-fr="Formation">Education</a>
+                    <a href="#experience" class="text-gray-700 hover:text-purple-600 transition-colors font-medium animate-on-scroll stagger-2" data-en="Experience" data-fr="Expérience">Experience</a>
+                    <a href="#skills" class="text-gray-700 hover:text-purple-600 transition-colors font-medium animate-on-scroll stagger-3" data-en="Skills" data-fr="Compétences">Skills</a>
+                    <a href="#contact" class="text-gray-700 hover:text-purple-600 transition-colors font-medium animate-on-scroll stagger-4" data-en="Contact" data-fr="Contact">Contact</a>
                 </nav>
                 <button class="md:hidden text-gray-700 hover:text-purple-600">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -111,18 +184,18 @@ looking for a PFE internship.<!DOCTYPE html>
         </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Hero Section avec Parallax -->
     <section id="about" class="min-h-screen flex items-center pt-20 pb-16 relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-br from-purple-100/30 via-transparent to-blue-100/30"></div>
+        <div class="parallax-bg"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid lg:grid-cols-2 gap-12 items-center">
                 <div class="space-y-8">
-                    <div class="inline-block">
+                    <div class="inline-block animate-on-scroll">
                         <span class="bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium" data-en="Welcome to my portfolio" data-fr="Bienvenue sur mon portfolio">
                             Welcome to my portfolio
                         </span>
                     </div>
-                    <div>
+                    <div class="animate-on-scroll stagger-1">
                         <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold heading-font mb-4">
                             Souad <span class="gradient-text">KARDOUDI</span>
                         </h1>
@@ -133,8 +206,8 @@ looking for a PFE internship.<!DOCTYPE html>
                             TDI (Industrial Digital Transformation) engineering student looking for a PFE internship.
                         </p>
                     </div>
-                    <div class="flex flex-wrap gap-4">
-                        <a href="mailto:kardoudisouad2@gmail.com" class="group bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 px-6 rounded-xl hover:shadow-lg hover:shadow-purple-500/50 transition-all flex items-center gap-2 font-medium">
+                    <div class="flex flex-wrap gap-4 animate-on-scroll stagger-2">
+                        <a href="mailto:kardoudisouad2@gmail.com" class="btn-primary group bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 px-6 rounded-xl hover:shadow-xl hover:shadow-purple-500/50 transition-all flex items-center gap-2 font-medium">
                             <svg class="w-5 h-5 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                             <span data-en="Email" data-fr="Email">Email</span>
                         </a>
@@ -143,15 +216,15 @@ looking for a PFE internship.<!DOCTYPE html>
                             +212 6 66153442
                         </a>
                     </div>
-                    <a href="Souad KARDOUDI CV .pdf" download class="inline-flex items-center gap-2 text-purple-600 hover:text-purple-700 font-medium group">
+                    <a href="Souad KARDOUDI CV .pdf" download class="inline-flex items-center gap-2 text-purple-600 hover:text-purple-700 font-medium group animate-on-scroll stagger-3">
                         <svg class="w-5 h-5 group-hover:translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                         <span data-en="Download my CV" data-fr="Télécharger mon CV">Download my CV</span>
                     </a>
                 </div>
-                <div class="flex justify-center lg:justify-end float-animation">
+                <div class="flex justify-center lg:justify-end float-animation animate-on-scroll stagger-2">
                     <div class="relative">
-                        <div class="absolute inset-0 bg-gradient-to-r from-purple-400 to-blue-400 rounded-full blur-3xl opacity-30"></div>
-                        <img src="img.jpg" alt="Souad KARDOUDI profile picture" class="relative w-72 h-72 md:w-96 md:h-96 rounded-3xl object-cover shadow-2xl ring-4 ring-white">
+                        <div class="absolute inset-0 bg-gradient-to-r from-purple-400 to-blue-400 rounded-full blur-3xl opacity-30 animate-pulse"></div>
+                        <img src="img.jpg" alt="Souad KARDOUDI" class="relative w-72 h-72 md:w-96 md:h-96 rounded-3xl object-cover shadow-2xl ring-4 ring-white transform hover:scale-105 transition-transform duration-500">
                     </div>
                 </div>
             </div>
@@ -161,13 +234,13 @@ looking for a PFE internship.<!DOCTYPE html>
     <!-- Education Section -->
     <section id="education" class="py-24 bg-white">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
+            <div class="text-center mb-16 animate-on-scroll">
                 <span class="text-purple-600 font-semibold text-sm uppercase tracking-wider" data-en="My Journey" data-fr="Mon Parcours">My Journey</span>
                 <h2 class="text-4xl md:text-5xl font-bold heading-font mt-2 mb-4" data-en="Education" data-fr="Formations">Education</h2>
                 <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto rounded-full"></div>
             </div>
             <div class="space-y-8">
-                <div class="card-hover bg-gradient-to-br from-purple-50 to-blue-50 p-8 rounded-2xl shadow-lg border border-purple-100">
+                <div class="card-hover bg-gradient-to-br from-purple-50 to-blue-50 p-8 rounded-2xl shadow-lg border border-purple-100 animate-on-scroll stagger-1">
                     <div class="flex items-start gap-6">
                         <div class="flex-shrink-0">
                             <div class="w-16 h-16 bg-gradient-to-br from-purple-600 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg">
@@ -189,7 +262,7 @@ looking for a PFE internship.<!DOCTYPE html>
                         </div>
                     </div>
                 </div>
-                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-200 animate-on-scroll stagger-2">
                     <div class="flex items-start gap-6">
                         <div class="flex-shrink-0">
                             <div class="w-16 h-16 bg-gradient-to-br from-gray-600 to-gray-800 rounded-2xl flex items-center justify-center shadow-lg">
@@ -217,13 +290,13 @@ looking for a PFE internship.<!DOCTYPE html>
     <!-- Experience Section -->
     <section id="experience" class="py-24 bg-gradient-to-br from-slate-50 to-blue-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
+            <div class="text-center mb-16 animate-on-scroll">
                 <span class="text-purple-600 font-semibold text-sm uppercase tracking-wider" data-en="My Experience" data-fr="Mon Expérience">My Experience</span>
                 <h2 class="text-4xl md:text-5xl font-bold heading-font mt-2 mb-4" data-en="Professional Experience" data-fr="Expériences Professionnelles">Professional Experience</h2>
                 <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto rounded-full"></div>
             </div>
             <div class="space-y-6">
-                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border-l-4 border-purple-600">
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border-l-4 border-purple-600 animate-on-scroll stagger-1">
                     <div class="flex items-start gap-4 mb-4">
                         <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
                             <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
@@ -232,7 +305,7 @@ looking for a PFE internship.<!DOCTYPE html>
                             <h3 class="text-xl font-bold text-gray-900 mb-2" data-en="PFA Internship - KOSTAL" data-fr="Stage PFA - KOSTAL">PFA Internship - KOSTAL</h3>
                             <div class="flex items-center gap-3 text-gray-600 mb-4">
                                 <span class="flex items-center gap-1">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1. 1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                                     <span data-en="Tangier" data-fr="Tanger">Tangier</span>
                                 </span>
                                 <span class="flex items-center gap-1">
@@ -257,7 +330,8 @@ looking for a PFE internship.<!DOCTYPE html>
                         </div>
                     </div>
                 </div>
-                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border-l-4 border-blue-600">
+                <!-- Autres expériences -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border-l-4 border-blue-600 animate-on-scroll stagger-2">
                     <div class="flex items-start gap-4 mb-4">
                         <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
                             <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
@@ -287,7 +361,7 @@ looking for a PFE internship.<!DOCTYPE html>
                         </div>
                     </div>
                 </div>
-                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border-l-4 border-indigo-600">
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border-l-4 border-indigo-600 animate-on-scroll stagger-3">
                     <div class="flex items-start gap-4 mb-4">
                         <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center flex-shrink-0">
                             <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
@@ -328,14 +402,14 @@ looking for a PFE internship.<!DOCTYPE html>
     <!-- Skills Section -->
     <section id="skills" class="py-24 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
+            <div class="text-center mb-16 animate-on-scroll">
                 <span class="text-purple-600 font-semibold text-sm uppercase tracking-wider" data-en="My Strengths" data-fr="Mes Atouts">My Strengths</span>
                 <h2 class="text-4xl md:text-5xl font-bold heading-font mt-2 mb-4" data-en="Skills" data-fr="Compétences">Skills</h2>
                 <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto rounded-full"></div>
             </div>
             <div class="grid lg:grid-cols-3 gap-8">
                 <!-- Technical Skills -->
-                <div class="card-hover bg-gradient-to-br from-purple-50 to-white p-8 rounded-2xl shadow-lg border border-purple-100">
+                <div class="card-hover bg-gradient-to-br from-purple-50 to-white p-8 rounded-2xl shadow-lg border border-purple-100 animate-on-scroll stagger-1">
                     <div class="w-14 h-14 bg-gradient-to-br from-purple-600 to-blue-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
                         <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
                     </div>
@@ -373,7 +447,7 @@ looking for a PFE internship.<!DOCTYPE html>
                 </div>
 
                 <!-- Soft Skills -->
-                <div class="card-hover bg-gradient-to-br from-blue-50 to-white p-8 rounded-2xl shadow-lg border border-blue-100">
+                <div class="card-hover bg-gradient-to-br from-blue-50 to-white p-8 rounded-2xl shadow-lg border border-blue-100 animate-on-scroll stagger-2">
                     <div class="w-14 h-14 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
                         <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
                     </div>
@@ -401,7 +475,7 @@ looking for a PFE internship.<!DOCTYPE html>
                 </div>
 
                 <!-- Languages -->
-                <div class="card-hover bg-gradient-to-br from-indigo-50 to-white p-8 rounded-2xl shadow-lg border border-indigo-100">
+                <div class="card-hover bg-gradient-to-br from-indigo-50 to-white p-8 rounded-2xl shadow-lg border border-indigo-100 animate-on-scroll stagger-3">
                     <div class="w-14 h-14 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
                         <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
                     </div>
@@ -413,7 +487,7 @@ looking for a PFE internship.<!DOCTYPE html>
                                 <span class="text-xs font-semibold text-indigo-600 bg-indigo-100 px-3 py-1 rounded-full" data-en="Native" data-fr="Natif">Native</span>
                             </div>
                             <div class="bg-gray-200 h-2.5 rounded-full overflow-hidden">
-                                <div class="skill-bar bg-gradient-to-r from-indigo-600 to-purple-600 h-2.5 rounded-full w-full shadow-lg"></div>
+                                <div class="skill-bar w-0"></div>
                             </div>
                         </div>
                         <div>
@@ -422,7 +496,7 @@ looking for a PFE internship.<!DOCTYPE html>
                                 <span class="text-xs font-semibold text-indigo-600 bg-indigo-100 px-3 py-1 rounded-full" data-en="Advanced" data-fr="Avancé">Advanced</span>
                             </div>
                             <div class="bg-gray-200 h-2.5 rounded-full overflow-hidden">
-                                <div class="skill-bar bg-gradient-to-r from-indigo-600 to-purple-600 h-2.5 rounded-full w-4/5 shadow-lg"></div>
+                                <div class="skill-bar w-0"></div>
                             </div>
                         </div>
                         <div>
@@ -431,7 +505,7 @@ looking for a PFE internship.<!DOCTYPE html>
                                 <span class="text-xs font-semibold text-indigo-600 bg-indigo-100 px-3 py-1 rounded-full" data-en="Intermediate" data-fr="Intermédiaire">Intermediate</span>
                             </div>
                             <div class="bg-gray-200 h-2.5 rounded-full overflow-hidden">
-                                <div class="skill-bar bg-gradient-to-r from-indigo-600 to-purple-600 h-2.5 rounded-full w-3/5 shadow-lg"></div>
+                                <div class="skill-bar w-0"></div>
                             </div>
                         </div>
                     </div>
@@ -443,37 +517,38 @@ looking for a PFE internship.<!DOCTYPE html>
     <!-- Interests Section -->
     <section id="interests" class="py-24 bg-gradient-to-br from-slate-50 to-blue-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
+            <div class="text-center mb-16 animate-on-scroll">
                 <span class="text-purple-600 font-semibold text-sm uppercase tracking-wider" data-en="Beyond Work" data-fr="Au-delà du Travail">Beyond Work</span>
                 <h2 class="text-4xl md:text-5xl font-bold heading-font mt-2 mb-4" data-en="Hobbies & Passions" data-fr="Loisirs & Passions">Hobbies & Passions</h2>
                 <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto rounded-full"></div>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                <div class="card-hover bg-white p-6 rounded-2xl shadow-lg text-center group">
+                <div class="card-hover bg-white p-6 rounded-2xl shadow-lg text-center group animate-on-scroll stagger-1">
                     <div class="w-16 h-16 bg-gradient-to-br from-purple-100 to-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                         <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
                     </div>
                     <p class="font-semibold text-gray-900" data-en="Languages" data-fr="Langues">Languages</p>
                 </div>
-                <div class="card-hover bg-white p-6 rounded-2xl shadow-lg text-center group">
+                <!-- Autres hobbies -->
+                <div class="card-hover bg-white p-6 rounded-2xl shadow-lg text-center group animate-on-scroll stagger-2">
                     <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                         <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                     </div>
                     <p class="font-semibold text-gray-900" data-en="Sports" data-fr="Sport">Sports</p>
                 </div>
-                <div class="card-hover bg-white p-6 rounded-2xl shadow-lg text-center group">
+                <div class="card-hover bg-white p-6 rounded-2xl shadow-lg text-center group animate-on-scroll stagger-3">
                     <div class="w-16 h-16 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                         <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
                     </div>
                     <p class="font-semibold text-gray-900" data-en="Cooking" data-fr="Cuisine">Cooking</p>
                 </div>
-                <div class="card-hover bg-white p-6 rounded-2xl shadow-lg text-center group">
+                <div class="card-hover bg-white p-6 rounded-2xl shadow-lg text-center group animate-on-scroll stagger-4">
                     <div class="w-16 h-16 bg-gradient-to-br from-pink-100 to-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                         <svg class="w-8 h-8 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
                     <p class="font-semibold text-gray-900" data-en="Travel" data-fr="Voyage">Travel</p>
                 </div>
-                <div class="card-hover bg-white p-6 rounded-2xl shadow-lg text-center group">
+                <div class="card-hover bg-white p-6 rounded-2xl shadow-lg text-center group animate-on-scroll">
                     <div class="w-16 h-16 bg-gradient-to-br from-teal-100 to-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                         <svg class="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                     </div>
@@ -486,12 +561,12 @@ looking for a PFE internship.<!DOCTYPE html>
     <!-- Contact Section -->
     <section id="contact" class="py-24 bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
+            <div class="text-center mb-16 animate-on-scroll">
                 <span class="text-purple-600 font-semibold text-sm uppercase tracking-wider" data-en="Let's Stay in Touch" data-fr="Restons en Contact">Let's Stay in Touch</span>
                 <h2 class="text-4xl md:text-5xl font-bold heading-font mt-2 mb-4" data-en="Contact" data-fr="Contact">Contact</h2>
                 <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto rounded-full"></div>
             </div>
-            <div class="bg-gradient-to-br from-purple-50 to-blue-50 p-8 md:p-12 rounded-3xl shadow-xl border border-purple-100">
+            <div class="bg-gradient-to-br from-purple-50 to-blue-50 p-8 md:p-12 rounded-3xl shadow-xl border border-purple-100 animate-on-scroll stagger-1">
                 <div class="grid md:grid-cols-2 gap-8">
                     <div class="space-y-6">
                         <a href="mailto:kardoudisouad2@gmail.com" class="flex items-center gap-4 p-4 bg-white rounded-xl hover:shadow-lg transition-all group">
@@ -542,13 +617,13 @@ looking for a PFE internship.<!DOCTYPE html>
     <footer class="bg-gradient-to-br from-gray-900 to-gray-800 text-white py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid md:grid-cols-3 gap-8 mb-8">
-                <div>
+                <div class="animate-on-scroll">
                     <h3 class="text-2xl font-bold heading-font gradient-text mb-4">Souad KARDOUDI</h3>
                     <p class="text-gray-400" data-en="TDI engineering student passionate about digital transformation and innovation." data-fr="Étudiante en ingénierie TDI passionnée par la transformation digitale et l'innovation.">
                         TDI engineering student passionate about digital transformation and innovation.
                     </p>
                 </div>
-                <div>
+                <div class="animate-on-scroll stagger-1">
                     <h4 class="font-semibold mb-4 text-lg" data-en="Quick Navigation" data-fr="Navigation Rapide">Quick Navigation</h4>
                     <ul class="space-y-2">
                         <li><a href="#about" class="text-gray-400 hover:text-purple-400 transition-colors" data-en="About" data-fr="À propos">About</a></li>
@@ -558,45 +633,70 @@ looking for a PFE internship.<!DOCTYPE html>
                         <li><a href="#contact" class="text-gray-400 hover:text-purple-400 transition-colors" data-en="Contact" data-fr="Contact">Contact</a></li>
                     </ul>
                 </div>
-                <div>
+                <div class="animate-on-scroll stagger-2">
                     <h4 class="font-semibold mb-4 text-lg" data-en="Download" data-fr="Téléchargement">Download</h4>
-                    <a href="Souad KARDOUDI CV .pdf" download class="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 px-6 rounded-xl hover:shadow-lg hover:shadow-purple-500/50 transition-all font-medium">
+                    <a href="Souad KARDOUDI CV .pdf" download class="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 px-6 rounded-xl hover:shadow-lg hover:shadow-purple-500/50 transition-all font-medium btn-primary">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                         <span data-en="Download CV" data-fr="Télécharger CV">Download CV</span>
                     </a>
                 </div>
             </div>
-            <div class="border-t border-gray-700 pt-8 text-center">
+            <div class="border-t border-gray-700 pt-8 text-center animate-on-scroll stagger-3">
                 <p class="text-gray-400">© 2025 Souad KARDOUDI. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Script de changement de langue -->
+    <!-- Scripts -->
     <script>
+        // Langue
         function setLanguage(lang) {
             document.documentElement.lang = lang;
             document.querySelectorAll('[data-en][data-fr]').forEach(el => {
                 el.textContent = el.getAttribute(`data-${lang}`);
             });
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
             document.getElementById(`lang-${lang}`).classList.add('active');
+            localStorage.setItem('language', lang);
         }
-
         window.addEventListener('load', () => {
             const savedLang = localStorage.getItem('language') || 'en';
             setLanguage(savedLang);
         });
+        document.getElementById('lang-en').addEventListener('click', () => localStorage.setItem('language', 'en'));
+        document.getElementById('lang-fr').addEventListener('click', () => localStorage.setItem('language', 'fr'));
 
-        document.getElementById('lang-en').addEventListener('click', () => {
-            localStorage.setItem('language', 'en');
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (scrollTop / scrollHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
         });
-        document.getElementById('lang-fr').addEventListener('click', () => {
-            localStorage.setItem('language', 'fr');
-        });
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // Skill bars
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.skill-bar').forEach(bar => {
+                        const level = bar.parentElement.previousElementSibling.querySelector('span').textContent.includes('Native') ? '100%' :
+                                     bar.parentElement.previousElementSibling.querySelector('span').textContent.includes('Advanced') ? '80%' : '60%';
+                        bar.style.width = level;
+                    });
+                }
+            });
+        }, { threshold: 0.6 });
+        document.querySelectorAll('#skills').forEach(section => skillObserver.observe(section));
     </script>
-
 </body>
 </html>
